@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodirbek va Nulifarxon — Töyga Taklifnoma · 12-dekabr, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Canvas: Falling Golden Petals & Stardust -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Golden Silky Transition Veil -->
+  <div class="golden-transition-veil" id="goldenVeil" aria-hidden="true"></div>
+
+  <!-- Corner Botanical Garlands -->
+  <svg class="botanical-corner botanical-tl" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+    <path d="M12 14 C 60 32, 108 72, 154 134" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M22 10 C 86 16, 150 38, 212 78" stroke="var(--leaf-1)" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M10 26 C 24 88, 48 148, 92 206" stroke="var(--leaf-1)" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M74 34 C 96 14, 122 18, 114 40 C 102 44, 84 44, 74 34 Z" fill="var(--leaf-2)" opacity="0.62"/>
+    <path d="M132 52 C 156 36, 182 44, 170 64 C 154 66, 140 62, 132 52 Z" fill="var(--leaf-1)" opacity="0.52"/>
+    <path d="M36 92 C 14 114, 20 142, 42 132 C 46 116, 44 102, 36 92 Z" fill="var(--leaf-2)" opacity="0.62"/>
+    <path d="M58 148 C 40 170, 50 194, 70 182 C 72 168, 68 156, 58 148 Z" fill="var(--leaf-1)" opacity="0.52"/>
+    <g transform="translate(52, 52)">
+      <circle r="22" fill="var(--floral-2)" opacity="0.78"/>
+      <circle cx="-4" cy="-3" r="14" fill="var(--floral-1)" opacity="0.65"/>
+      <path d="M-8 0 C -8 -8, 8 -8, 8 0 C 8 8, -4 9, -4 2 C -4 -3, 3 -3, 3 1" stroke="var(--bg-card-solid)" stroke-width="1.3" stroke-linecap="round" opacity="0.88"/>
+    </g>
+    <circle cx="164" cy="94" r="3.2" fill="var(--gold)" opacity="0.85"/>
+    <circle cx="176" cy="86" r="2.4" fill="var(--gold)" opacity="0.75"/>
+    <circle cx="102" cy="164" r="3" fill="var(--gold)" opacity="0.85"/>
+  </svg>
+
+  <svg class="botanical-corner botanical-tr" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+    <path d="M12 14 C 60 32, 108 72, 154 134" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M22 10 C 86 16, 150 38, 212 78" stroke="var(--leaf-1)" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M74 34 C 96 14, 122 18, 114 40 C 102 44, 84 44, 74 34 Z" fill="var(--leaf-2)" opacity="0.62"/>
+    <path d="M132 52 C 156 36, 182 44, 170 64 C 154 66, 140 62, 132 52 Z" fill="var(--leaf-1)" opacity="0.52"/>
+    <g transform="translate(52, 52)">
+      <circle r="22" fill="var(--floral-2)" opacity="0.78"/>
+      <circle cx="-4" cy="-3" r="14" fill="var(--floral-1)" opacity="0.65"/>
+    </g>
+    <circle cx="164" cy="94" r="3.2" fill="var(--gold)" opacity="0.85"/>
+  </svg>
+
+  <svg class="botanical-corner botanical-bl" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+    <path d="M12 14 C 60 32, 108 72, 154 134" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M74 34 C 96 14, 122 18, 114 40 C 102 44, 84 44, 74 34 Z" fill="var(--leaf-2)" opacity="0.56"/>
+    <g transform="translate(50, 50) scale(0.85)">
+      <circle r="20" fill="var(--floral-2)" opacity="0.68"/>
+      <circle cx="-3" cy="-3" r="12" fill="var(--floral-1)" opacity="0.58"/>
+    </g>
+    <circle cx="148" cy="128" r="2.8" fill="var(--gold)" opacity="0.8"/>
+  </svg>
+
+  <svg class="botanical-corner botanical-br" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+    <path d="M12 14 C 60 32, 108 72, 154 134" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M74 34 C 96 14, 122 18, 114 40 C 102 44, 84 44, 74 34 Z" fill="var(--leaf-2)" opacity="0.56"/>
+    <g transform="translate(50, 50) scale(0.85)">
+      <circle r="20" fill="var(--floral-2)" opacity="0.68"/>
+      <circle cx="-3" cy="-3" r="12" fill="var(--floral-1)" opacity="0.58"/>
+    </g>
+    <circle cx="148" cy="128" r="2.8" fill="var(--gold)" opacity="0.8"/>
+  </svg>
+
+  <!-- TOP FLOATING REPLAY BUTTON -->
+  <header class="top-bar">
+    <div class="glass-pill replay-wrap" id="replayWrap">
+      <button class="replay-btn" id="replayEnvelopeBtn" type="button" title="Konvertga qaytish">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>Konvert</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BACKGROUND WEDDING MUSIC -->
+  <audio id="bgMusic" loop preload="auto" referrerpolicy="no-referrer">
+    <source src="music.mp3" type="audio/mpeg" />
+    <source src="https://cdn2.sefon.pro/download/7S35LEVn8fK3vuv9LzySEw/1796406421/1/Sting%20-%20Shape%20Of%20My%20Heart.mp3" type="audio/mpeg" />
+    <source src="https://dl2.mp3party.net/online/12137.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- FLOATING MUSIC BUTTON -->
+  <button class="music-fab" id="musicFab" type="button" aria-label="Musiqani yoqiş yoki öçiriş" title="Musiqa">
+    <svg id="musicNoteIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <div id="musicEqIcon" class="eq-bars" style="display:none;">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </button>
+
+  <!-- ============================================================
+       STATE 1: ROYAL EMERALD VELVET ENVELOPE & ARCHED PEARL NOTE
+       ============================================================ -->
+  <section id="envelopeStage" aria-label="Taklifnoma konverti">
+    <div class="env-header">
+      <p class="env-eyebrow">TÖYGA TAKLIFNOMA</p>
+      <h1 class="env-names-preview">Nodirbek va Nulifarxon</h1>
+    </div>
+
+    <div class="envelope-scene" id="envelopeScene" role="button" tabindex="0" aria-label="Taklifnomani oçiş">
+      <div class="env-aura-glow" aria-hidden="true"></div>
+      <div class="envelope-table-shadow" id="envelopeShadow"></div>
+
+      <div class="envelope-body" id="envelopeBody">
+        <div class="env-liner"></div>
+
+        <!-- Arch-Crowned Pearl-Ivory Inner Invitation Note ("Zapiska") -->
+        <div class="env-card-peek">
+          <div class="paper-grain"></div>
+          <svg class="note-floral-top" width="54" height="22" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+            <path d="M4 16 C 14 14, 20 12, 26 12 M60 16 C 50 14, 44 12, 38 12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M18 14 C 20 8, 25 8, 24 13 M46 14 C 44 8, 39 8, 40 13" stroke="currentColor" stroke-width="0.9"/>
+            <polygon points="32,3 35.5,11 32,19 28.5,11" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="32" cy="11" r="2" fill="currentColor"/>
+          </svg>
+          <div class="note-greeting">AZIZ QARINDOŞLAR VA YAQINLAR</div>
+          <div class="env-card-peek-names">Nodirbek va Nulifarxon</div>
+          <div class="note-quote">Nikoh töyimiz quvonçini biz bilan baham körişga çin qalbdan taklif etamiz</div>
+          <div class="note-divider"></div>
+          <div class="env-card-peek-date">12 · 12 · 2026 &nbsp;·&nbsp; 18:00 &nbsp;·&nbsp; IMPERIAL HALL</div>
+        </div>
+
+        <!-- Deep Royal Emerald Pocket Flaps -->
+        <div class="env-pocket-wrap">
+          <div class="env-flap-left"><div class="paper-grain"></div></div>
+          <div class="env-flap-right"><div class="paper-grain"></div></div>
+          <div class="env-pocket-bottom"><div class="paper-grain"></div></div>
+        </div>
+
+        <!-- Gold Foil Pocket Seam & Ornate Border -->
+        <svg class="env-pocket-seam" viewBox="0 0 480 322" preserveAspectRatio="none" fill="none">
+          <rect x="8" y="8" width="464" height="306" rx="4" stroke="var(--gold-light)" stroke-width="0.8" opacity="0.32"/>
+          <path d="M2 320 L214 150 Q240 130 266 150 L478 320" stroke="rgba(236,212,154,0.45)" stroke-width="1.3"/>
+          <path d="M12 314 L216 156 Q240 138 264 156 L468 314" stroke="var(--gold)" stroke-width="0.7" opacity="0.45"/>
+        </svg>
+
+        <div class="env-sheen" aria-hidden="true"></div>
+        <!-- Satin Champagne Ribbon (Parts smoothly when opened) -->
+        <div class="env-ribbon-h-left" aria-hidden="true"></div>
+        <div class="env-ribbon-h-right" aria-hidden="true"></div>
+
+        <!-- Double-Sided 3D Curved European Top Flap -->
+        <div class="env-top-flap-pivot">
+          <!-- Outer Deep Emerald Velvet Face -->
+          <div class="env-top-flap-front">
+            <svg viewBox="0 0 480 196" preserveAspectRatio="none" width="100%" height="100%">
+              <defs>
+                <linearGradient id="emeraldFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#176148"/>
+                  <stop offset="68%" stop-color="#0e4633"/>
+                  <stop offset="100%" stop-color="#082e21"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 5 Q0 0 7 0 L473 0 Q480 0 480 5 L480 12 L264 182 Q240 198 216 182 L0 12 Z" fill="url(#emeraldFlapGrad)"/>
+              <path d="M3 12 L216 180 Q240 196 264 180 L477 12" fill="none" stroke="rgba(236,212,154,0.55)" stroke-width="1.3"/>
+              <path d="M14 9 L219 170 Q240 184 261 170 L466 9" fill="none" stroke="var(--gold)" stroke-width="0.85" opacity="0.65"/>
+            </svg>
+          </div>
+          <!-- Inner Golden Filigree Silk Liner (Revealed When Opened) -->
+          <div class="env-top-flap-back">
+            <svg viewBox="0 0 480 196" preserveAspectRatio="none" width="100%" height="100%">
+              <defs>
+                <pattern id="goldSilkDamask" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M12 0 L24 12 L12 24 L0 12 Z" fill="none" stroke="#c9a24b" stroke-width="0.75" opacity="0.55"/>
+                  <circle cx="12" cy="12" r="2" fill="#c9a24b" opacity="0.45"/>
+                </pattern>
+              </defs>
+              <path d="M0 5 Q0 0 7 0 L473 0 Q480 0 480 5 L480 12 L264 182 Q240 198 216 182 L0 12 Z" fill="#f6eedc"/>
+              <path d="M10 6 L470 6 L260 174 Q240 188 220 174 Z" fill="url(#goldSilkDamask)"/>
+              <path d="M10 6 L220 174 Q240 188 260 174 L470 6" fill="none" stroke="#c9a24b" stroke-width="1.1" opacity="0.78"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Brushed-Gold Organic Wax Seal (N & N) -->
+        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="Oçiş uçun muhrni bosing">
+          <svg class="wax-seal-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <defs>
+              <radialGradient id="goldWaxGrad" cx="34%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#fff0c4"/>
+                <stop offset="38%" stop-color="#e3bd64"/>
+                <stop offset="76%" stop-color="#b5892d"/>
+                <stop offset="100%" stop-color="#785614"/>
+              </radialGradient>
+            </defs>
+            <path d="M55 4 C70 3, 84 9, 94 20 C103 31, 107 44, 105 58 C103 72, 97 86, 85 95 C73 104, 59 107, 45 104 C31 101, 17 94, 10 81 C3 68, 2 52, 7 38 C12 24, 22 13, 36 8 C43 5, 49 4, 55 4 Z" fill="url(#goldWaxGrad)"/>
+            <circle cx="55" cy="55" r="39" fill="none" stroke="rgba(255,248,224,0.65)" stroke-width="2"/>
+            <circle cx="55" cy="55" r="35" fill="rgba(120,86,20,0.16)" stroke="rgba(255,245,214,0.72)" stroke-width="1.2"/>
+            <circle cx="55" cy="55" r="31" fill="none" stroke="rgba(74,50,10,0.35)" stroke-width="0.8" stroke-dasharray="2 3"/>
+          </svg>
+          <span class="wax-seal-inner">
+            <span class="wax-monogram">N &amp; N</span>
+            <span class="wax-stars" aria-hidden="true">
+              <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>
+              <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="env-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      <span>Oçiş uçun muhrni bosing</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATE 2: FULL INVITATION (2026 NEW UZBEK LATIN: Ö, Ğ, Ş, Ç)
+       ============================================================ -->
+  <main id="invitationMain">
+    <!-- BLOCK 1: HERO -->
+    <section class="hero-section reveal-block">
+      <div class="hero-crest">
+        <span class="hero-crest-text">N &amp; N</span>
+      </div>
+
+      <p class="eyebrow">QUVONÇ BILAN XABAR BERAMIZ</p>
+      <h1 class="hero-names">Nodirbek va Nulifarxon</h1>
+
+      <div class="hero-date-banner">
+        <div class="hero-date-main">Şanba, 12-dekabr, 2026</div>
+        <div class="hero-date-sub">BOŞLANIŞI 18:00 DA · IMPERIAL HALL · NAVOIY</div>
+      </div>
+
+      <a href="#invitationLetter" class="scroll-cue">
+        <span>Pastga aylantiring</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <div class="ornament-divider reveal-block" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,1 17.5,10.5 27,14 17.5,17.5 14,27 10.5,17.5 1,14 10.5,10.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- BLOCK 2: INVITATION LETTER -->
+    <section id="invitationLetter" class="lux-card letter-card reveal-block">
+      <p class="section-title-sm">AZIZ QARINDOŞLAR VA YAQINLAR</p>
+      <h2 class="letter-heading">
+        Sizni nikoh töyimiz tantanasiga taklif etişdan xursandmiz
+      </h2>
+      <p class="letter-body">
+        Ikki taqdir birlaşadigan uşbu yoruğ kunda eng aziz insonlarimizni yonimizda körişni çin dildan istaymiz. Taşrifingiz bilan bizni şaraflab, uşbu oqşom quvonçini biz bilan baham körsangiz, çeksiz minnatdor bölamiz.
+      </p>
+    </section>
+
+    <div class="ornament-divider reveal-block" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="3.5" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <!-- BLOCK 3: COUNTDOWN & CALENDAR -->
+    <section class="two-col-grid reveal-block">
+      <!-- Countdown -->
+      <div class="lux-card countdown-card">
+        <p class="section-title-sm">TANTANAGAÇA QOLDI</p>
+        <h2 class="section-heading">Orqaga sanaş</h2>
+
+        <div class="countdown-grid">
+          <div class="time-unit">
+            <div class="ring-wrap">
+              <svg width="82" height="82" viewBox="0 0 82 82">
+                <circle class="ring-bg" cx="41" cy="41" r="36"/>
+                <circle class="ring-progress" id="ringDays" cx="41" cy="41" r="36" stroke-dasharray="226.19" stroke-dashoffset="40"/>
+              </svg>
+              <span class="time-val" id="cdDays">00</span>
+            </div>
+            <span class="time-lbl">Kun</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="ring-wrap">
+              <svg width="82" height="82" viewBox="0 0 82 82">
+                <circle class="ring-bg" cx="41" cy="41" r="36"/>
+                <circle class="ring-progress" id="ringHours" cx="41" cy="41" r="36" stroke-dasharray="226.19" stroke-dashoffset="40"/>
+              </svg>
+              <span class="time-val" id="cdHours">00</span>
+            </div>
+            <span class="time-lbl">Soat</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="ring-wrap">
+              <svg width="82" height="82" viewBox="0 0 82 82">
+                <circle class="ring-bg" cx="41" cy="41" r="36"/>
+                <circle class="ring-progress" id="ringMins" cx="41" cy="41" r="36" stroke-dasharray="226.19" stroke-dashoffset="40"/>
+              </svg>
+              <span class="time-val" id="cdMins">00</span>
+            </div>
+            <span class="time-lbl">Daqiqa</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="ring-wrap">
+              <svg width="82" height="82" viewBox="0 0 82 82">
+                <circle class="ring-bg" cx="41" cy="41" r="36"/>
+                <circle class="ring-progress" id="ringSecs" cx="41" cy="41" r="36" stroke-dasharray="226.19" stroke-dashoffset="40"/>
+              </svg>
+              <span class="time-val" id="cdSecs">00</span>
+            </div>
+            <span class="time-lbl">Soniya</span>
+          </div>
+        </div>
+
+        <p class="countdown-caption" id="countdownCaption">
+          Siz bilan uçraşişni intizorlik bilan kutamiz
+        </p>
+      </div>
+
+      <!-- Calendar -->
+      <div class="lux-card calendar-card">
+        <div>
+          <p class="section-title-sm">TANTANA SANASI</p>
+          <h2 class="section-heading">Dekabr 2026</h2>
+        </div>
+
+        <div class="cal-grid" id="calendarGrid" aria-label="Dekabr 2026 taqvimi"></div>
+
+        <div class="cal-actions">
+          <button class="btn-primary" id="downloadIcsBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Taqvimga qöşiş</span>
+          </button>
+          <a class="btn-outline" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nodirbek+va+Nulifarxon+%E2%80%94+Nikoh+t%C3%B6yi&dates=20261212T130000Z/20261212T183000Z&location=Imperial+Hall%2C+Navoiy%2C+%C3%96zbekiston&details=Nodirbek+va+Nulifarxonning+nikoh+t%C3%B6yi+tantanasi.+Imperial+Hall%2C+Navoiy.">
+            Google Taqvim
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider reveal-block" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,1 17.5,10.5 27,14 17.5,17.5 14,27 10.5,17.5 1,14 10.5,10.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- BLOCK 4: PROGRAM TIMELINE & VENUE -->
+    <section class="two-col-grid reveal-block">
+      <div class="lux-card">
+        <p class="section-title-sm">OQŞOM DASTURI</p>
+        <h2 class="section-heading">Tantana tartibi</h2>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+
+      <div class="lux-card venue-card">
+        <div>
+          <p class="section-title-sm">TÖY MANZILI</p>
+          <div class="venue-emblem" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h2 class="venue-name">Imperial Hall</h2>
+          <p class="venue-subtitle">TÖYXONA · NAVOIY</p>
+
+          <div class="venue-info-pills">
+            <span class="info-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>18:00 · 12.12.2026</span>
+            </span>
+            <button type="button" class="info-pill" id="copyVenueBtn" style="cursor:pointer;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Manzilni nusxalaş</span>
+            </button>
+          </div>
+
+          <div class="map-btn-group">
+            <a class="btn-outline" target="_blank" rel="noopener noreferrer" href="https://yandex.uz/maps/?text=Imperial%20Hall%20Navoiy">Yandex</a>
+            <a class="btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Imperial+Hall+Navoiy+Uzbekistan">Google Maps</a>
+            <a class="btn-outline" target="_blank" rel="noopener noreferrer" href="https://2gis.uz/search/Imperial%20Hall%20Navoiy">2GIS</a>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <div class="ornament-divider reveal-block" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,1 17.5,10.5 27,14 17.5,17.5 14,27 10.5,17.5 1,14 10.5,10.5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- BLOCK 5: FOOTER -->
+    <footer class="footer-section reveal-block">
+      <p class="footer-closing">Mehr va hurmat bilan,</p>
+      <div class="footer-names">Nodirbek va Nulifarxon</div>
+      <div class="footer-date">12 · 12 · 2026</div>
+      <div class="footer-actions">
+        <button type="button" class="btn-outline" id="shareCardBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Taklifnomani ulaşiş</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
