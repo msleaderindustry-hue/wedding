@@ -1,14 +1,155 @@
 (function () {
       'use strict';
 
-      const TIMELINE_DATA = [
-        { time: '18:00', title: 'Mehmonlarni kutib oliş', desc: 'Xuş kelibsiz furşet va jonli musiqa', icon: 'glass' },
-        { time: '18:30', title: 'Kelin-kuyovning tantanali çiqişi', desc: 'Mehmonlarning yoş oila bilan ilk uçraşuvi', icon: 'rings' },
-        { time: '19:00', title: 'Bayram dasturxoni', desc: 'Dasturxon, tilaklar va samimiy tabriklar', icon: 'utensils' },
-        { time: '20:30', title: 'Birinçi raqs', desc: 'Kelin-kuyovning raqsi', icon: 'music' },
-        { time: '21:30', title: 'Töy torti', desc: 'Oqşomning şirin lahzasi', icon: 'cake' },
-        { time: '22:00', title: 'Raqs dasturi', desc: 'Musiqa va xursandçilik oqşom oxirigaça', icon: 'sparkles' }
-      ];
+      const TRANSLATIONS = {
+        uz: {
+          pageTitle: 'Nodirbek va Nulifarxon — Töyga Taklifnoma · 12-dekabr, 2026',
+          envelopeBtn: 'Konvert',
+          envTitle: 'TÖYGA TAKLIFNOMA',
+          coupleNames: 'Nodirbek va Nulifarxon',
+          noteShortText: 'Nikoh töyimiz quvonçini biz bilan baham körişga çin qalbdan taklif etamiz',
+          envHint: 'Oçiş uçun muhrni bosing',
+          heroEyebrow: 'QUVONÇ BILAN XABAR BERAMIZ',
+          heroDate: 'Şanba, 12-dekabr, 2026',
+          heroSub: 'BOŞLANIŞI 18:00 DA · IMPERIAL HALL · NAVOIY',
+          scrollCue: 'Pastga aylantiring',
+          letterGreeting: 'AZIZ QARINDOŞLAR VA YAQINLAR',
+          letterHeading: 'Sizni nikoh töyimiz tantanasiga taklif etişdan xursandmiz',
+          letterBody: 'Ikki taqdir birlaşadigan uşbu yoruğ kunda eng aziz insonlarimizni yonimizda körişni çin dildan istaymiz. Taşrifingiz bilan bizni şaraflab, uşbu oqşom quvonçini biz bilan baham körsangiz, çeksiz minnatdor bölamiz.',
+          countdownTitle: 'TANTANAGAÇA QOLDI',
+          countdownHeading: 'Orqaga sanaş',
+          unitDays: 'Kun',
+          unitHours: 'Soat',
+          unitMins: 'Daqiqa',
+          unitSecs: 'Soniya',
+          countdownCaption: 'Siz bilan uçraşişni intizorlik bilan kutamiz',
+          countdownArrived: 'Uşbu yoruğ kun yetib keldi!',
+          calTitle: 'TANTANA SANASI',
+          calMonth: 'Dekabr 2026',
+          dows: ['Du', 'Se', 'Ço', 'Pa', 'Ju', 'Şa', 'Ya'],
+          addCalendar: 'Taqvimga qöşiş',
+          googleCal: 'Google Taqvim',
+          programEyebrow: 'OQŞOM DASTURI',
+          programHeading: 'Tantana tartibi',
+          timeline: [
+            { time: '18:00', title: 'Mehmonlarni kutib oliş', desc: 'Xuş kelibsiz furşet va jonli musiqa', icon: 'glass' },
+            { time: '18:30', title: 'Kelin-kuyovning tantanali çiqişi', desc: 'Mehmonlarning yoş oila bilan ilk uçraşuvi', icon: 'rings' },
+            { time: '19:00', title: 'Bayram dasturxoni', desc: 'Dasturxon, tilaklar va samimiy tabriklar', icon: 'utensils' },
+            { time: '20:30', title: 'Birinçi raqs', desc: 'Kelin-kuyovning raqsi', icon: 'music' },
+            { time: '21:30', title: 'Töy torti', desc: 'Oqşomning şirin lahzasi', icon: 'cake' },
+            { time: '22:00', title: 'Raqs dasturi', desc: 'Musiqa va xursandçilik oqşom oxirigaça', icon: 'sparkles' }
+          ],
+          venueEyebrow: 'TÖY MANZILI',
+          venueSubtitle: 'TÖYXONA · NAVOIY',
+          copyAddress: 'Manzilni nusxalaş',
+          footerClosing: 'Mehr va hurmat bilan,',
+          shareBtn: 'Taklifnomani ulaşiş',
+          toastCalendar: 'Taqvim fayli (.ics) yuklab olindi',
+          toastCopiedAddr: 'Manzil nusxalandi: Imperial Hall, Navoiy',
+          toastCopiedShare: 'Taklifnoma matni nusxalandi',
+          shareText: 'Nodirbek va Nulifarxon — Töyga Taklifnoma · Şanba, 12-dekabr, 2026, 18:00 · Imperial Hall, Navoiy'
+        },
+        en: {
+          pageTitle: 'Nodirbek & Nulifarxon — Wedding Invitation · December 12, 2026',
+          envelopeBtn: 'Envelope',
+          envTitle: 'WEDDING INVITATION',
+          coupleNames: 'Nodirbek & Nulifarxon',
+          noteShortText: 'We warmly invite you to share the joy of our wedding celebration',
+          envHint: 'Tap the wax seal to open',
+          heroEyebrow: 'WITH GREAT JOY WE ANNOUNCE',
+          heroDate: 'Saturday, December 12, 2026',
+          heroSub: 'STARTING AT 18:00 · IMPERIAL HALL · NAVOIY',
+          scrollCue: 'Scroll to explore',
+          letterGreeting: 'DEAR FAMILY AND FRIENDS',
+          letterHeading: 'We have the honor of inviting you to celebrate our wedding',
+          letterBody: 'On this bright day when two destinies unite into one, we wholeheartedly wish to have our dearest loved ones by our side. We would be truly honored if you grace us with your presence and share the joy of this evening.',
+          countdownTitle: 'COUNTING DOWN TO THE DAY',
+          countdownHeading: 'Time Remaining',
+          unitDays: 'Days',
+          unitHours: 'Hours',
+          unitMins: 'Minutes',
+          unitSecs: 'Seconds',
+          countdownCaption: 'We cannot wait to celebrate with you',
+          countdownArrived: 'Our joyful day has arrived!',
+          calTitle: 'SAVE THE DATE',
+          calMonth: 'December 2026',
+          dows: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+          addCalendar: 'Add to Calendar',
+          googleCal: 'Google Calendar',
+          programEyebrow: 'EVENING SCHEDULE',
+          programHeading: 'Order of Events',
+          timeline: [
+            { time: '18:00', title: 'Guest Arrival', desc: 'Welcome reception and live music', icon: 'glass' },
+            { time: '18:30', title: 'Grand Entrance', desc: 'First greeting with the newlyweds', icon: 'rings' },
+            { time: '19:00', title: 'Festive Dinner', desc: 'Banquet, toasts, and warm wishes', icon: 'utensils' },
+            { time: '20:30', title: 'First Dance', desc: 'The newlyweds’ first dance', icon: 'music' },
+            { time: '21:30', title: 'Wedding Cake', desc: 'The sweetest moment of the evening', icon: 'cake' },
+            { time: '22:00', title: 'Evening Dancing', desc: 'Music and celebration late into the night', icon: 'sparkles' }
+          ],
+          venueEyebrow: 'VENUE',
+          venueSubtitle: 'BANQUET HALL · NAVOIY',
+          copyAddress: 'Copy venue',
+          footerClosing: 'With love and gratitude,',
+          shareBtn: 'Share Invitation',
+          toastCalendar: 'Calendar file (.ics) downloaded',
+          toastCopiedAddr: 'Copied: Imperial Hall, Navoiy',
+          toastCopiedShare: 'Invitation text copied to clipboard',
+          shareText: 'Nodirbek & Nulifarxon — Wedding Invitation · Saturday, December 12, 2026, 18:00 · Imperial Hall, Navoiy'
+        },
+        ru: {
+          pageTitle: 'Нодирбек и Нулифархон — Приглашение на свадьбу · 12 декабря 2026',
+          envelopeBtn: 'Конверт',
+          envTitle: 'ПРИГЛАШЕНИЕ НА СВАДЬБУ',
+          coupleNames: 'Нодирбек и Нулифархон',
+          noteShortText: 'Приглашаем вас разделить с нами радость нашего бракосочетания',
+          envHint: 'Нажмите на печать, чтобы открыть',
+          heroEyebrow: 'С РАДОСТЬЮ СООБЩАЕМ',
+          heroDate: 'Суббота, 12 декабря 2026',
+          heroSub: 'НАЧАЛО В 18:00 · IMPERIAL HALL · НАВОИ',
+          scrollCue: 'Листайте вниз',
+          letterGreeting: 'ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ',
+          letterHeading: 'Имеем честь пригласить вас на торжество, посвящённое нашему бракосочетанию',
+          letterBody: 'В этот светлый день, когда две судьбы соединяются в одну, мы сердечно желаем видеть рядом самых дорогих нам людей. Будем искренне признательны, если вы почтите нас своим присутствием и разделите с нами радость этого вечера.',
+          countdownTitle: 'ДО ТОРЖЕСТВА ОСТАЁТСЯ',
+          countdownHeading: 'Обратный отсчёт',
+          unitDays: 'Дней',
+          unitHours: 'Часов',
+          unitMins: 'Минут',
+          unitSecs: 'Секунд',
+          countdownCaption: 'С нетерпением ждём встречи с вами',
+          countdownArrived: 'Этот светлый день настал!',
+          calTitle: 'ДАТА ТОРЖЕСТВА',
+          calMonth: 'Декабрь 2026',
+          dows: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+          addCalendar: 'Добавить в календарь',
+          googleCal: 'Google Календарь',
+          programEyebrow: 'ПРОГРАММА ВЕЧЕРА',
+          programHeading: 'Порядок торжества',
+          timeline: [
+            { time: '18:00', title: 'Встреча гостей', desc: 'Приветственный фуршет и живая музыка', icon: 'glass' },
+            { time: '18:30', title: 'Торжественный выход молодых', desc: 'Первая встреча гостей с молодожёнами', icon: 'rings' },
+            { time: '19:00', title: 'Праздничный ужин', desc: 'Застолье, тосты и тёплые поздравления', icon: 'utensils' },
+            { time: '20:30', title: 'Первый танец', desc: 'Танец молодожёнов', icon: 'music' },
+            { time: '21:30', title: 'Свадебный торт', desc: 'Сладкий момент вечера', icon: 'cake' },
+            { time: '22:00', title: 'Танцевальная программа', desc: 'Музыка и веселье до конца вечера', icon: 'sparkles' }
+          ],
+          venueEyebrow: 'МЕСТО ПРОВЕДЕНИЯ',
+          venueSubtitle: 'БАНКЕТНЫЙ ЗАЛ · НАВОИ',
+          copyAddress: 'Скопировать адрес',
+          footerClosing: 'С любовью и уважением,',
+          shareBtn: 'Поделиться приглашением',
+          toastCalendar: 'Файл события (.ics) сохранён',
+          toastCopiedAddr: 'Адрес скопирован: Imperial Hall, Навои',
+          toastCopiedShare: 'Текст приглашения скопирован',
+          shareText: 'Нодирбек и Нулифархон — Приглашение на свадьбу · Суббота, 12 декабря 2026, 18:00 · Imperial Hall, Навои'
+        }
+      };
+
+      let currentLang = 'uz';
+      try {
+        const saved = localStorage.getItem('nn_taklifnoma_lang');
+        if (saved && TRANSLATIONS[saved]) currentLang = saved;
+      } catch (e) {}
 
       const TIMELINE_ICONS = {
         glass: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/></svg>',
@@ -245,7 +386,7 @@
       function renderCalendar() {
         const grid = document.getElementById('calendarGrid');
         grid.innerHTML = '';
-        ['Du', 'Se', 'Ço', 'Pa', 'Ju', 'Şa', 'Ya'].forEach(d => {
+        TRANSLATIONS[currentLang].dows.forEach(d => {
           const el = document.createElement('div');
           el.className = 'cal-dow';
           el.textContent = d;
@@ -280,7 +421,7 @@
       }
 
       function renderTimeline() {
-        document.getElementById('timelineList').innerHTML = TIMELINE_DATA.map(item => `
+        document.getElementById('timelineList').innerHTML = TRANSLATIONS[currentLang].timeline.map(item => `
           <div class="timeline-item">
             <div class="timeline-dot" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ''}</div>
             <div class="timeline-time">${item.time}</div>
@@ -308,7 +449,7 @@
           ['cdDays', 'cdHours', 'cdMins', 'cdSecs'].forEach(id => {
             document.getElementById(id).textContent = '00';
           });
-          document.getElementById('countdownCaption').textContent = 'Uşbu yoruğ kun yetib keldi!';
+          document.getElementById('countdownCaption').textContent = TRANSLATIONS[currentLang].countdownArrived;
           ['ringDays', 'ringHours', 'ringMins', 'ringSecs'].forEach(id => setRing(id, 1));
           return;
         }
@@ -527,28 +668,47 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Taqvim fayli (.ics) yuklab olindi');
+        showToast(TRANSLATIONS[currentLang].toastCalendar);
       });
 
       document.getElementById('copyVenueBtn').addEventListener('click', () => {
-        copyText('Imperial Hall, Navoiy', 'Manzil nusxalandi: Imperial Hall, Navoiy');
+        copyText('Imperial Hall, Navoiy', TRANSLATIONS[currentLang].toastCopiedAddr);
       });
 
       document.getElementById('shareCardBtn').addEventListener('click', () => {
-        copyText(
-          'Nodirbek va Nulifarxon — Töyga Taklifnoma · Şanba, 12-dekabr, 2026, 18:00 · Imperial Hall, Navoiy',
-          'Taklifnoma matni nusxalandi'
-        );
+        copyText(TRANSLATIONS[currentLang].shareText, TRANSLATIONS[currentLang].toastCopiedShare);
       });
 
 
 
       window.addEventListener('resize', resizeCanvas);
 
+      function applyLanguage(lang) {
+        if (!TRANSLATIONS[lang]) return;
+        currentLang = lang;
+        const t = TRANSLATIONS[lang];
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (typeof t[key] === 'string') el.textContent = t[key];
+        });
+        renderCalendar();
+        renderTimeline();
+        updateCountdown();
+        try { localStorage.setItem('nn_taklifnoma_lang', lang); } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
       // Init
       resizeCanvas();
-      renderCalendar();
-      renderTimeline();
+      applyLanguage(currentLang);
       initParticles();
       if (rafId) cancelAnimationFrame(rafId);
       renderParticles();

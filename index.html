@@ -68,7 +68,7 @@
     <circle cx="148" cy="128" r="2.8" fill="var(--gold)" opacity="0.8"/>
   </svg>
 
-  <!-- TOP FLOATING REPLAY BUTTON -->
+  <!-- TOP FLOATING CONTROLS: REPLAY + LANGUAGE SWITCHER -->
   <header class="top-bar">
     <div class="glass-pill replay-wrap" id="replayWrap">
       <button class="replay-btn" id="replayEnvelopeBtn" type="button" title="Konvertga qaytish">
@@ -76,8 +76,14 @@
           <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
         </svg>
-        <span>Konvert</span>
+        <span data-i18n="envelopeBtn">Konvert</span>
       </button>
+    </div>
+
+    <div class="glass-pill lang-pill" role="group" aria-label="Til / Language / Язык">
+      <button class="lang-btn active" data-lang="uz" type="button">UZ</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="ru" type="button">RU</button>
     </div>
   </header>
 
@@ -105,8 +111,8 @@
        ============================================================ -->
   <section id="envelopeStage" aria-label="Taklifnoma konverti">
     <div class="env-header">
-      <p class="env-eyebrow">TÖYGA TAKLIFNOMA</p>
-      <h1 class="env-names-preview">Nodirbek va Nulifarxon</h1>
+      <p class="env-eyebrow" data-i18n="envTitle">TÖYGA TAKLIFNOMA</p>
+      <h1 class="env-names-preview" data-i18n="coupleNames">Nodirbek va Nulifarxon</h1>
     </div>
 
     <div class="envelope-scene" id="envelopeScene" role="button" tabindex="0" aria-label="Taklifnomani oçiş">
@@ -125,9 +131,9 @@
             <polygon points="32,3 35.5,11 32,19 28.5,11" stroke="currentColor" stroke-width="1.1"/>
             <circle cx="32" cy="11" r="2" fill="currentColor"/>
           </svg>
-          <div class="note-greeting">AZIZ QARINDOŞLAR VA YAQINLAR</div>
-          <div class="env-card-peek-names">Nodirbek va Nulifarxon</div>
-          <div class="note-quote">Nikoh töyimiz quvonçini biz bilan baham körişga çin qalbdan taklif etamiz</div>
+          <div class="note-greeting" data-i18n="letterGreeting">AZIZ QARINDOŞLAR VA YAQINLAR</div>
+          <div class="env-card-peek-names" data-i18n="coupleNames">Nodirbek va Nulifarxon</div>
+          <div class="note-quote" data-i18n="noteShortText">Nikoh töyimiz quvonçini biz bilan baham körişga çin qalbdan taklif etamiz</div>
           <div class="note-divider"></div>
           <div class="env-card-peek-date">12 · 12 · 2026 &nbsp;·&nbsp; 18:00 &nbsp;·&nbsp; IMPERIAL HALL</div>
         </div>
@@ -216,7 +222,7 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
       </svg>
-      <span>Oçiş uçun muhrni bosing</span>
+      <span data-i18n="envHint">Oçiş uçun muhrni bosing</span>
     </div>
   </section>
 
@@ -230,16 +236,16 @@
         <span class="hero-crest-text">N &amp; N</span>
       </div>
 
-      <p class="eyebrow">QUVONÇ BILAN XABAR BERAMIZ</p>
-      <h1 class="hero-names">Nodirbek va Nulifarxon</h1>
+      <p class="eyebrow" data-i18n="heroEyebrow">QUVONÇ BILAN XABAR BERAMIZ</p>
+      <h1 class="hero-names" data-i18n="coupleNames">Nodirbek va Nulifarxon</h1>
 
       <div class="hero-date-banner">
-        <div class="hero-date-main">Şanba, 12-dekabr, 2026</div>
-        <div class="hero-date-sub">BOŞLANIŞI 18:00 DA · IMPERIAL HALL · NAVOIY</div>
+        <div class="hero-date-main" data-i18n="heroDate">Şanba, 12-dekabr, 2026</div>
+        <div class="hero-date-sub" data-i18n="heroSub">BOŞLANIŞI 18:00 DA · IMPERIAL HALL · NAVOIY</div>
       </div>
 
       <a href="#invitationLetter" class="scroll-cue">
-        <span>Pastga aylantiring</span>
+        <span data-i18n="scrollCue">Pastga aylantiring</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="m6 9 6 6 6-6"/>
         </svg>
@@ -255,11 +261,11 @@
 
     <!-- BLOCK 2: INVITATION LETTER -->
     <section id="invitationLetter" class="lux-card letter-card reveal-block">
-      <p class="section-title-sm">AZIZ QARINDOŞLAR VA YAQINLAR</p>
-      <h2 class="letter-heading">
+      <p class="section-title-sm" data-i18n="letterGreeting">AZIZ QARINDOŞLAR VA YAQINLAR</p>
+      <h2 class="letter-heading" data-i18n="letterHeading">
         Sizni nikoh töyimiz tantanasiga taklif etişdan xursandmiz
       </h2>
-      <p class="letter-body">
+      <p class="letter-body" data-i18n="letterBody">
         Ikki taqdir birlaşadigan uşbu yoruğ kunda eng aziz insonlarimizni yonimizda körişni çin dildan istaymiz. Taşrifingiz bilan bizni şaraflab, uşbu oqşom quvonçini biz bilan baham körsangiz, çeksiz minnatdor bölamiz.
       </p>
     </section>
@@ -275,8 +281,8 @@
     <section class="two-col-grid reveal-block">
       <!-- Countdown -->
       <div class="lux-card countdown-card">
-        <p class="section-title-sm">TANTANAGAÇA QOLDI</p>
-        <h2 class="section-heading">Orqaga sanaş</h2>
+        <p class="section-title-sm" data-i18n="countdownTitle">TANTANAGAÇA QOLDI</p>
+        <h2 class="section-heading" data-i18n="countdownHeading">Orqaga sanaş</h2>
 
         <div class="countdown-grid">
           <div class="time-unit">
@@ -287,7 +293,7 @@
               </svg>
               <span class="time-val" id="cdDays">00</span>
             </div>
-            <span class="time-lbl">Kun</span>
+            <span class="time-lbl" data-i18n="unitDays">Kun</span>
           </div>
 
           <div class="time-unit">
@@ -298,7 +304,7 @@
               </svg>
               <span class="time-val" id="cdHours">00</span>
             </div>
-            <span class="time-lbl">Soat</span>
+            <span class="time-lbl" data-i18n="unitHours">Soat</span>
           </div>
 
           <div class="time-unit">
@@ -309,7 +315,7 @@
               </svg>
               <span class="time-val" id="cdMins">00</span>
             </div>
-            <span class="time-lbl">Daqiqa</span>
+            <span class="time-lbl" data-i18n="unitMins">Daqiqa</span>
           </div>
 
           <div class="time-unit">
@@ -320,11 +326,11 @@
               </svg>
               <span class="time-val" id="cdSecs">00</span>
             </div>
-            <span class="time-lbl">Soniya</span>
+            <span class="time-lbl" data-i18n="unitSecs">Soniya</span>
           </div>
         </div>
 
-        <p class="countdown-caption" id="countdownCaption">
+        <p class="countdown-caption" id="countdownCaption" data-i18n="countdownCaption">
           Siz bilan uçraşişni intizorlik bilan kutamiz
         </p>
       </div>
@@ -332,8 +338,8 @@
       <!-- Calendar -->
       <div class="lux-card calendar-card">
         <div>
-          <p class="section-title-sm">TANTANA SANASI</p>
-          <h2 class="section-heading">Dekabr 2026</h2>
+          <p class="section-title-sm" data-i18n="calTitle">TANTANA SANASI</p>
+          <h2 class="section-heading" data-i18n="calMonth">Dekabr 2026</h2>
         </div>
 
         <div class="cal-grid" id="calendarGrid" aria-label="Dekabr 2026 taqvimi"></div>
@@ -346,10 +352,10 @@
               <line x1="8" y1="2" x2="8" y2="6"/>
               <line x1="3" y1="10" x2="21" y2="10"/>
             </svg>
-            <span>Taqvimga qöşiş</span>
+            <span data-i18n="addCalendar">Taqvimga qöşiş</span>
           </button>
           <a class="btn-outline" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nodirbek+va+Nulifarxon+%E2%80%94+Nikoh+t%C3%B6yi&dates=20261212T130000Z/20261212T183000Z&location=Imperial+Hall%2C+Navoiy%2C+%C3%96zbekiston&details=Nodirbek+va+Nulifarxonning+nikoh+t%C3%B6yi+tantanasi.+Imperial+Hall%2C+Navoiy.">
-            Google Taqvim
+            <span data-i18n="googleCal">Google Taqvim</span>
           </a>
         </div>
       </div>
@@ -365,14 +371,14 @@
     <!-- BLOCK 4: PROGRAM TIMELINE & VENUE -->
     <section class="two-col-grid reveal-block">
       <div class="lux-card">
-        <p class="section-title-sm">OQŞOM DASTURI</p>
-        <h2 class="section-heading">Tantana tartibi</h2>
+        <p class="section-title-sm" data-i18n="programEyebrow">OQŞOM DASTURI</p>
+        <h2 class="section-heading" data-i18n="programHeading">Tantana tartibi</h2>
         <div class="timeline-list" id="timelineList"></div>
       </div>
 
       <div class="lux-card venue-card">
         <div>
-          <p class="section-title-sm">TÖY MANZILI</p>
+          <p class="section-title-sm" data-i18n="venueEyebrow">TÖY MANZILI</p>
           <div class="venue-emblem" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -380,7 +386,7 @@
             </svg>
           </div>
           <h2 class="venue-name">Imperial Hall</h2>
-          <p class="venue-subtitle">TÖYXONA · NAVOIY</p>
+          <p class="venue-subtitle" data-i18n="venueSubtitle">TÖYXONA · NAVOIY</p>
 
           <div class="venue-info-pills">
             <span class="info-pill">
@@ -389,7 +395,7 @@
             </span>
             <button type="button" class="info-pill" id="copyVenueBtn" style="cursor:pointer;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Manzilni nusxalaş</span>
+              <span data-i18n="copyAddress">Manzilni nusxalaş</span>
             </button>
           </div>
 
@@ -413,8 +419,8 @@
 
     <!-- BLOCK 5: FOOTER -->
     <footer class="footer-section reveal-block">
-      <p class="footer-closing">Mehr va hurmat bilan,</p>
-      <div class="footer-names">Nodirbek va Nulifarxon</div>
+      <p class="footer-closing" data-i18n="footerClosing">Mehr va hurmat bilan,</p>
+      <div class="footer-names" data-i18n="coupleNames">Nodirbek va Nulifarxon</div>
       <div class="footer-date">12 · 12 · 2026</div>
       <div class="footer-actions">
         <button type="button" class="btn-outline" id="shareCardBtn">
@@ -422,7 +428,7 @@
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
-          <span>Taklifnomani ulaşiş</span>
+          <span data-i18n="shareBtn">Taklifnomani ulaşiş</span>
         </button>
       </div>
     </footer>
